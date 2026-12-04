@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Produk | FIRMAN STORE</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><img src="image/logo.png" alt="Logo Firman Gaming Store"><span>FIRMAN<span class="accent"> STORE</span></span></a>
+    <nav class="nav"><a href="index.html">Home</a><a href="profil.html">Profil</a><a class="active" href="produk.html">Produk</a></nav>
+  </header>
+  <main class="container page-main">
+    <div class="page-title"><p class="eyebrow">OUR COLLECTION</p><h1>Katalog <span class="accent">Produk</span></h1><p class="muted">Pilih produk untuk melihat spesifikasi lengkapnya.</p></div>
+    <div class="product-list" id="productList">
+      <article class="product-row">
+        <div class="product-image"><img src="image/produk1.png" alt="Headset gaming"></div>
+        <div class="product-copy"><span class="product-category">AUDIO GEAR</span><h2>Headset Gaming RGB</h2><p>Headset dengan mikrofon dan bantalan telinga yang nyaman untuk sesi bermain.</p><strong class="price">Rp175.000</strong></div>
+        <button class="btn btn-primary detail-button" data-product="headset">Lihat Produk</button>
+      </article>
+      <article class="product-row">
+        <div class="product-image"><img src="image/keyboard.png" alt="Keyboard gaming"></div>
+        <div class="product-copy"><span class="product-category">DESK SETUP</span><h2>Keyboard Mechanical</h2><p>Keyboard gaming dengan pencahayaan warna-warni dan desain kokoh.</p><strong class="price">Rp325.000</strong></div>
+        <button class="btn btn-primary detail-button" data-product="keyboard">Lihat Produk</button>
+      </article>
+      <article class="product-row">
+        <div class="product-image"><img src="image/mouse.png" alt="Mouse gaming"></div>
+        <div class="product-copy"><span class="product-category">PRECISION GEAR</span><h2>Mouse Gaming</h2><p>Mouse ergonomis dengan tombol tambahan untuk membantu aktivitas gaming.</p><strong class="price">Rp120.000</strong></div>
+        <button class="btn btn-primary detail-button" data-product="mouse">Lihat Produk</button>
+      </article>
+      <article class="product-row">
+        <div class="product-image"><img src="image/konsol.png" alt="Controller gaming"></div>
+        <div class="product-copy"><span class="product-category">CONTROLLER</span><h2>Wireless Controller</h2><p>Controller nirkabel untuk bermain game yang mendukung perangkat kompatibel.</p><strong class="price">Rp250.000</strong></div>
+        <button class="btn btn-primary detail-button" data-product="controller">Lihat Produk</button>
+      </article>
+       <article class="product-row">
+        <div class="product-image"><img src="image/kursi.png" alt="Controller gaming"></div>
+        <div class="product-copy"><span class="product-category">DESK SETUP</span><h2>Kursi Gaming</h2><p>Controller nirkabel untuk bermain game yang mendukung perangkat kompatibel.</p><strong class="price">Rp250.000</strong></div>
+        <button class="btn btn-primary detail-button" data-product="controller">Lihat Produk</button>
+      </article>
+      <article class="product-row">
+        <div class="product-image"><img src="image/webcam.png" alt="Controller gaming"></div>
+        <div class="product-copy"><span class="product-category">STREAMING GEAR</span><h2>Webcam</h2><p>Controller nirkabel untuk bermain game yang mendukung perangkat kompatibel.</p><strong class="price">Rp250.000</strong></div>
+        <button class="btn btn-primary detail-button" data-product="controller">Lihat Produk</button>
+      </article>
+         <article class="product-row">
+        <div class="product-image"><img src="image/mic.png" alt="Controller gaming"></div>
+        <div class="product-copy"><span class="product-category">STREAMING GEAR</span><h2>Mikrofon</h2><p>Controller nirkabel untuk bermain game yang mendukung perangkat kompatibel.</p><strong class="price">Rp250.000</strong></div>
+        <button class="btn btn-primary detail-button" data-product="controller">Lihat Produk</button>
+      </article>
+    </div>
+  </main>
+
+  <div class="modal" id="productModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close="true"></div>
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="closeModal" aria-label="Tutup">×</button>
+      <p class="eyebrow">PRODUCT DETAILS</p>
+      <h2 id="modalTitle">Nama Produk</h2>
+      <p class="modal-price" id="modalPrice"></p>
+      <p id="modalDescription"></p>
+      <h3>Spesifikasi</h3>
+      <ul id="modalSpecs"></ul>
+      <button class="btn btn-outline" id="closeModalBottom">Tutup</button>
+    </section>
+  </div>
+
+  <footer class="footer"><span>© 2026 Firman Store</span><span>Produk pilihan untuk gamers <b>◆</b></span></footer>
+  <script>
+    const products = {
+      headset: {name:"Headset Gaming RGB",price:"Rp175.000",description:"Headset untuk kebutuhan bermain game, mendengarkan audio, dan komunikasi suara.",specs:["Mikrofon fleksibel","Bantalan telinga empuk","Lampu RGB dekoratif","Koneksi kabel 3,5 mm (sesuaikan dengan varian)"]},
+      keyboard: {name:"Keyboard Mechanical",price:"Rp325.000",description:"Keyboard untuk mengetik dan bermain game dengan sensasi tombol mekanis.",specs:["Tata letak full-size","Pencahayaan LED","Koneksi USB","Desain kokoh dan nyaman"]},
+      mouse: {name:"Mouse Gaming",price:"Rp120.000",description:"Mouse ergonomis untuk penggunaan harian dan bermain game.",specs:["Desain ergonomis","Tombol tambahan","Pengaturan DPI (bergantung varian)","Koneksi USB"]},
+      controller: {name:"Wireless Controller",price:"Rp250.000",description:"Controller nirkabel untuk perangkat dan game yang kompatibel.",specs:["Koneksi nirkabel","Tombol aksi dan analog","Bentuk ergonomis","Kompatibilitas mengikuti perangkat"]}
+    };
+    const modal = document.getElementById("productModal");
+    const title = document.getElementById("modalTitle");
+    const price = document.getElementById("modalPrice");
+    const description = document.getElementById("modalDescription");
+    const specs = document.getElementById("modalSpecs");
+    function closeModal(){ modal.classList.remove("show"); modal.setAttribute("aria-hidden","true"); document.body.classList.remove("modal-open"); }
+    document.querySelectorAll(".detail-button").forEach(button => {
+      button.addEventListener("click", () => {
+        const item = products[button.dataset.product];
+        if (!item) return;
+        title.textContent = item.name; price.textContent = item.price; description.textContent = item.description;
+        specs.replaceChildren(...item.specs.map(text => { const li=document.createElement("li"); li.textContent=text; return li; }));
+        modal.classList.add("show"); modal.setAttribute("aria-hidden","false"); document.body.classList.add("modal-open");
+        document.getElementById("closeModal").focus();
+      });
+    });
+    document.getElementById("closeModal").addEventListener("click", closeModal);
+    document.getElementById("closeModalBottom").addEventListener("click", closeModal);
+    modal.addEventListener("click", event => { if(event.target.dataset.close) closeModal(); });
+    document.addEventListener("keydown", event => { if(event.key==="Escape" && modal.classList.contains("show")) closeModal(); });
+  </script>
+</body>
+</html>
